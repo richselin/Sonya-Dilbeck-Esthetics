@@ -1,41 +1,138 @@
 /*
-@FONT-FACE DECLARATIONS
-=======================
+================================================================================
+DESIGN PHILOSOPHY
+================================================================================
+
+1. Apply design system principles from the IBM Carbon Design System.
+2. Meet user expectations (Jakob's law).
+3. Organize CSS using Andy Bell's CUBE CSS methodology.
+4. Use @layer at-rule to reduce specificity conflicts.
+5. Separate concerns using nested elements or separate rules:
+  a. Separate the content (inner display type) from its relation to other elements (outer display type).
+  b. Separate the layout from the appearance.
+  c. The above may not apply to self-contained components. Use commonsense.
+6. Apply progressive enhancement through CSS fallbacks and JavaScript.
+7. Base all layout defaults on a 320 pixel minimum viewport.
+8. Establish breakpoints only where specific layouts break as screen grows wider.
 */
-/* eb-garamond-regular - latin_latin-ext */
+
+/*
+================================================================================
+@font-face CUSTOM FONT SPECIFICATIONS
+================================================================================
+*/
+
+/* EB Garamond - serif */
 @font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-display: swap;
   font-family: "EB Garamond";
   font-style: normal;
   font-weight: 400;
-  src: url("../fonts/eb-garamond-v32-latin_latin-ext-400.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  src: url("../fonts/eb-garamond-v32-latin_latin-ext-400.woff2") format("woff2");
 }
-/* eb-garamond-500 - latin_latin-ext */
 @font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-display: swap;
   font-family: "EB Garamond";
   font-style: normal;
   font-weight: 500;
-  src: url("../fonts/eb-garamond-v32-latin_latin-ext-500.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  src: url("../fonts/eb-garamond-v32-latin_latin-ext-500.woff2") format("woff2");
 }
 
-/* roboto-400 - latin_latin-ext */
+/* Roboto - sans */
 @font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-display: swap;
   font-family: "Roboto";
   font-style: normal;
   font-weight: 400;
-  src: url("../fonts/roboto-v51-latin_latin-ext-400.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  src: url("../fonts/roboto-v51-latin_latin-ext-400.woff2") format("woff2");
 }
 
-/* roboto-700italic - latin_latin-ext */
 @font-face {
-  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-display: swap;
   font-family: "Roboto";
   font-style: italic;
   font-weight: 700;
   src: url("../fonts/roboto-v51-latin_latin-ext-700italic.woff2")
-    format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    format("woff2");
+}
+
+/*
+================================================================================
+@layer CASCADE LAYER DECLARATION AND ORDER OF PRECEDENCE
+================================================================================
+*/
+
+@layer overrides, global, composition, utility, block, exception;
+
+/*
+================================================================================
+@layer OVERRIDES
+================================================================================
+*/
+@layer overrides {
+}
+
+/*
+================================================================================
+@layer GLOBAL
+================================================================================
+*/
+@layer global {
+}
+
+/*
+===============================================================================================
+@layer COMPOSITION
+- provide high-level, flexible layouts;
+- determine how elements interact with each other;
+- create consistent flow and rhythm;
+- DON'T provide visual treatments such as color or font styles;
+- DON'T provide decorative styles such as shadows or patterns;
+- DON'T force the browser to generate a pixel-perfect layout.
+===============================================================================================
+*/
+
+@layer composition {
+}
+
+/*
+===============================================================================================
+@layer UTILITY
+- apply a single CSS property or a concise group of related properties that does one job well;
+- extend design tokens to maintain a single source of truth;
+- abstract repeatability away from CSS and apply it in the HTML instead;
+- DON'T define a large group of unrelated CSS properties;
+- DON'T use as a specificity hack (avoid !important);
+===============================================================================================
+*/
+
+@layer utility {
+}
+
+/*
+===============================================================================================
+@layer BLOCK
+- extend the work done by the Global, Composition, and Utility layers;
+- apply a collection of design tokens within a concise group;
+- create a namespace or specificity boost to control a specific context;
+- DON'T grow to anything larger than a handful of CSS rules (80-100 lines);
+- DON'T solve more than one contextual problem;
+===============================================================================================
+*/
+
+@layer block {
+}
+
+/*
+===============================================================================================
+@layer EXCEPTION
+- provide a concise variation to a block;
+- use data attributes;
+- DON'T variate a Block to the point where it is not recognizable anymore;
+- DON'T use CSS classes;
+===============================================================================================
+*/
+@layer exception {
 }
 
 /*
@@ -594,3 +691,42 @@ BASE STYLES
   text-align: center;
   background-color: white;
 }
+
+/* =============================================================================
+NOTES
+============================================================================= */
+/* https://github.com/brandon-rhodes/Concentric-CSS/blob/master/style3.css
+
+Logical ordering of CSS properties roughly follows Concentric CSS - "outside-in and bottom-up"
+   - prefer logical properties
+   - where both shorthand and logical properties are used, state shorthand property first 
+   
+1. Positioning and layout (outer flow)
+  a. position (top, right, bottom, left, z-index)
+  b. display
+  c. Flexbox/Grid parent properties
+  d. float and clear
+
+2. Box model and dimensions (physical geometry)
+  a. inline-size, block-size
+  b. min/max-inline-size, min/max-block-size
+  c. margin, margin-block, margin-inline
+  d. padding, padding-block, padding-inline
+  e. border, border-block, border-inline, border-radius
+
+3. Box clipping and overflow (boundaries)
+  a. overflow
+  b. clip-path and clip (deprecated, fallback for older browsers)
+  c. visibility, opacity
+
+4. Typography (inner content)
+  a. font-family, font-size, font-weight, font-style
+  b. letter-spacing, line-height
+  c. text-align, text-transform, white-space
+
+5. Color, background, and decorations
+  a. color
+  b. background
+  c. outline
+  d. text decorations
+  e. other decorations */
