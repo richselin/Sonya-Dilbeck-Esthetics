@@ -843,6 +843,10 @@ Logical ordering of CSS properties roughly follows Concentric CSS - "outside-in 
   cursor: pointer;
 }
 
+.button:link {
+  color: var(--text-on-color);
+}
+
 /* State - visited */
 .button:visited {
   color: var(--text-on-color);
