@@ -1,38 +1,70 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- GLOBAL ITEMS (Copy and paste) -->
-    <!-- Boilerplate -->
+    <!-- 1. INITIALIZATION AND BROWSER CHROME -->
+    <!-- Character encoding; must be within first 1024 bytes -->
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="style.css" />
-
-    <!-- Favicons -->
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-
-    <!-- Color theme -->
-    <meta name="theme-color" content="#ffffff" />
-
-    <!-- PAGE-SPECIFIC ITEMS -->
-    <!-- Google Search Console verification - DO NOT DELETE WITHOUT SETTING UP DNS TXT RECORD FIRST! -->
+    <!-- Viewport sizing and inset bounds -->
     <meta
-      name="google-site-verification"
-      content="nQ19HtHpiOi9SsaupWWd6d6pJAal6rTy-g430iQcJl8"
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
 
-    <!-- Title, description, and canonical URL -->
+    <!-- Browser UI and Status Bar Color (Theme Chrome) -->
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- Title (renders early in tab UI) -->
     <title>
       Sonya Dilbeck Esthetics | Professional Skincare Clinic in Palos Verdes
     </title>
+
+    <!-- 2. RESOURCE HINTS AND PRELOADS -->
+    <!-- Preload core font files -->
+    <link
+      rel="preload"
+      href="fonts/eb-garamond-v32-latin_latin-ext-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link
+      rel="preload"
+      href="fonts/roboto-v51-latin_latin-ext-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Preload hero or largest contentful paint (LCP) image -->
+    <link
+      rel="preload"
+      as="image"
+      imagesrcset="images/Sonya-studio_5x4_640w.jpg 640w,
+       images/Sonya-studio_5x4_1280w.jpg 1280w,
+       images/Sonya-studio_5x4_1920w.jpg 1920w"
+      imagesizes="(width >= 1920px) 1920px, 100vw"
+      media="(width >= 768px)"
+      fetchpriority="high"
+    />
+
+    <!-- 3. CRITICAL RENDERING PATH (CSS stylesheets) -->
+    <!-- External stylesheets -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- 4. METADATA, FAVICONS, AND DISCOVERY -->
+    <!-- Author, description, and canonical URL -->
     <meta name="author" content="Sonya Dilbeck Esthetics" />
     <meta
       name="description"
       content="Sonya Dilbeck Esthetics provides professional skincare and restorative facials for aging and sensitive skin in the Palos Verdes peninsula."
     />
     <link rel="canonical" href="https://www.sonyadilbeck.com/" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -52,22 +84,10 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://www.sonyadilbeck.com/" />
-    <meta
-      property="twitter:title"
-      content="Sonya Dilbeck Esthetics | Professional Skincare Clinic in Palos Verdes"
-    />
-    <meta
-      property="twitter:description"
-      content="Sonya Dilbeck Esthetics provides professional skincare and restorative facials for aging and sensitive skin in the Palos Verdes peninsula."
-    />
-    <meta
-      property="twitter:image"
-      content="https://www.sonyadilbeck.com/images/Sonya-studio-og_1200w.jpg"
-    />
+    <!-- X (formerly Twitter) -->
+    <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- Structured Data -->
     <!-- schema.org JSON-LD -->
     <script type="application/ld+json">
       {
@@ -110,6 +130,12 @@
         }
       }
     </script>
+
+    <!-- Google Search Console verification - DO NOT DELETE WITHOUT SETTING UP DNS TXT RECORD FIRST! -->
+    <meta
+      name="google-site-verification"
+      content="nQ19HtHpiOi9SsaupWWd6d6pJAal6rTy-g430iQcJl8"
+    />
   </head>
 
   <body>
@@ -159,16 +185,16 @@
               height="512"
               media="(min-width: 768px)"
               srcset="
-                images/Sonya-studio-landscape_640w.jpg,
-                images/Sonya-studio-landscape_640w-2x.jpg 2x,
-                images/Sonya-studio-landscape_640w-3x.jpg 3x
+                images/Sonya-studio_5x4_640w.jpg,
+                images/Sonya-studio_5x4_1280w.jpg 2x,
+                images/Sonya-studio_5x4_1920w.jpg 3x
               "
             />
             <img
               fetchpriority="high"
               width="288"
               height="288"
-              src="images/Sonya-studio-square_640w.jpg"
+              src="images/Sonya-studio_1x1_640w.jpg"
               alt="Sonya Dilbeck, an esthetician, is seated on a stool
 							behind her treatment table. Behind her is a counter that displays some of her treatment
 							products and a blue Circadia promotional plaque."
